@@ -29,6 +29,7 @@ namespace Theme {
 namespace {
 
 constexpr auto kMaxAccentColors = 4;
+constexpr auto kZanjeerGramAccent = "155d6c";
 constexpr auto kDayBaseFile = ":/gui/day-custom-base.tdesktop-theme"_cs;
 constexpr auto kNightBaseFile = ":/gui/night-custom-base.tdesktop-theme"_cs;
 
@@ -422,7 +423,7 @@ std::vector<QColor> DefaultAccentColors(EmbeddedType type) {
 		};
 	case EmbeddedType::Default:
 		return {
-			qColor("45bce7"),
+			qColor(kZanjeerGramAccent),
 			qColor("52b440"),
 			qColor("d46c99"),
 			qColor("df8a49"),
@@ -781,7 +782,12 @@ void AccentColors::clear(EmbeddedType type) {
 
 std::optional<QColor> AccentColors::get(EmbeddedType type) const {
 	const auto i = _data.find(type);
-	return (i != end(_data)) ? std::make_optional(i->second) : std::nullopt;
+	if (i != end(_data)) {
+		return i->second;
+	} else if (type == EmbeddedType::Default) {
+		return style::ColorFromHex(kZanjeerGramAccent);
+	}
+	return std::nullopt;
 }
 
 } // namespace Theme

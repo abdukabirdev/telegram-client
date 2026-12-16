@@ -23,6 +23,13 @@ centeredBoxLabel: FlatLabel(defaultFlatLabel) {
 	style: centeredBoxLabelStyle;
 }
 
+basedOnAyuGramLabel: FlatLabel(defaultFlatLabel) {
+	textFg: windowSubTextFg;
+	style: TextStyle(defaultTextStyle) {
+		font: font(11px);
+	}
+}
+
 filtersAddIcon: IconButton(infoLayerTopBarClose) {
 	width: 40px;
 	icon: icon {{ "menu/add", boxTitleCloseFg }};

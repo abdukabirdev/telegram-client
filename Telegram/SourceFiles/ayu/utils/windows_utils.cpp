@@ -43,9 +43,9 @@ void ProcessLegacy(const QString &iconPath) {
 	const auto appdata = QDir::fromNativeSeparators(qgetenv("APPDATA"));
 	const auto pinned = appdata
 		+ u"/Microsoft/Internet Explorer/Quick Launch/User Pinned/TaskBar/"_q;
-	auto shortcut = pinned + u"AyuGram Desktop.lnk"_q;
+	auto shortcut = pinned + u"ZanjeerGram Desktop.lnk"_q;
 	if (!QFile::exists(shortcut)) {
-		shortcut = pinned + u"AyuGram.lnk"_q;
+		shortcut = pinned + u"ZanjeerGram.lnk"_q;
 	}
 	if (!QFile::exists(shortcut)) {
 		return;
@@ -124,9 +124,9 @@ void ProcessNewShortcuts(const QString &iconPath) {
 	}
 
 	const auto shortcuts = {
-		path + u"AyuGram Desktop/AyuGram.lnk"_q,
-		path + u"AyuGram/AyuGram.lnk"_q,
-		path + u"AyuGram.lnk"_q,
+		path + u"ZanjeerGram Desktop/ZanjeerGram.lnk"_q,
+		path + u"ZanjeerGram/ZanjeerGram.lnk"_q,
+		path + u"ZanjeerGram.lnk"_q,
 	};
 	for (const auto &shortcut : shortcuts) {
 		const auto native = QDir::toNativeSeparators(shortcut).toStdWString();

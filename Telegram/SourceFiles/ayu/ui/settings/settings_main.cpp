@@ -72,7 +72,7 @@ void BuildVersionInfo(SectionBuilder &builder) {
 			.widget = object_ptr<Ui::FlatLabel>(
 				ctx.container,
 				rpl::single(
-					u"AyuGram Desktop v"_q
+					u"ZanjeerGram Desktop v"_q
 						+ QString::fromLatin1(AppVersionStr)),
 				st::boxTitle),
 			.align = style::al_top,
@@ -90,6 +90,23 @@ void BuildVersionInfo(SectionBuilder &builder) {
 			.align = style::al_top,
 		};
 	});
+
+	builder.add([](const WidgetContext &ctx) -> SectionBuilder::WidgetToAdd {
+		auto label = object_ptr<Ui::FlatLabel>(
+			ctx.container,
+			tr::ayu_BasedOnAyuGram(
+				lt_link,
+				rpl::single(tr::link(
+					u"AyuGram"_q,
+					u"https://github.com/AyuGram/AyuGramDesktop"_q)),
+				tr::marked),
+			st::basedOnAyuGramLabel);
+		label->setLinksTrusted();
+		return {
+			.widget = std::move(label),
+			.align = style::al_top,
+		};
+	});
 }
 
 void BuildCategories(SectionBuilder &builder) {
@@ -103,7 +120,7 @@ void BuildCategories(SectionBuilder &builder) {
 	builder.addSubsectionTitle(tr::ayu_CategoriesHeader());
 
 	builder.addSectionButton({
-		.title = rpl::single(u"AyuGram"_q),
+		.title = rpl::single(u"ZanjeerGram"_q),
 		.targetSection = AyuGhost::Id(),
 		.icon = { &st::menuIconGroupReactions },
 	});
@@ -141,48 +158,14 @@ void BuildLinks(SectionBuilder &builder) {
 
 	builder.addSubsectionTitle(tr::ayu_LinksHeader());
 
-	const auto controller = builder.controller();
-
-	builder.addButton({
-		.id = u"ayu/channel"_q,
-		.title = tr::ayu_LinksChannel(),
-		.icon = { &st::menuIconChannel },
-		.label = rpl::single(u"@ayugram"_q),
-		.onClick = [=] {
-			controller->showPeerByLink(Window::PeerByLinkInfo{
-				.usernameOrId = u"ayugram"_q,
-			});
-		},
-	});
-	builder.addButton({
-		.id = u"ayu/chat"_q,
-		.title = tr::ayu_LinksChats(),
-		.icon = { &st::menuIconChats },
-		.label = rpl::single(u"@ayugramchat"_q),
-		.onClick = [=] {
-			controller->showPeerByLink(Window::PeerByLinkInfo{
-				.usernameOrId = u"ayugramchat"_q,
-			});
-		},
-	});
-	builder.addButton({
-		.id = u"ayu/crowdin"_q,
-		.title = tr::ayu_LinksTranslate(),
-		.icon = { &st::menuIconTranslate },
-		.label = rpl::single(u"Crowdin"_q),
-		.onClick = [=] {
-			QDesktopServices::openUrl(
-				QUrl(u"https://translate.ayugram.one"_q));
-		},
-	});
 	builder.addButton({
 		.id = u"ayu/website"_q,
 		.title = tr::ayu_LinksDocumentation(),
 		.icon = { &st::menuIconIpAddress },
-		.label = rpl::single(u"docs.ayugram.one"_q),
+		.label = rpl::single(u"GitHub"_q),
 		.onClick = [=] {
-			QDesktopServices::openUrl(
-				QUrl(u"https://docs.ayugram.one"_q));
+			QDesktopServices::openUrl(QUrl(
+				u"https://github.com/abdukabirdev/telegram-client"_q));
 		},
 	});
 

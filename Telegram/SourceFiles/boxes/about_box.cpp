@@ -38,6 +38,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "data/data_chat_participant_status.h"
 #include "window/window_session_controller.h"
 #include "window/window_session_controller_link_info.h"
+#include "styles/style_ayu_settings.h"
 
 
 namespace {
@@ -47,11 +48,11 @@ rpl::producer<TextWithEntities> Text() {
 		lt_gpl_link,
 		rpl::single(tr::link(
 			"GNU GPL",
-			"https://github.com/AyuGram/AyuGramDesktop/blob/dev/LICENSE")),
+			"https://github.com/abdukabirdev/telegram-client/blob/main/LICENSE")),
 		lt_github_link,
 		rpl::single(tr::link(
 			"GitHub",
-			"https://github.com/AyuGram/AyuGramDesktop")),
+			"https://github.com/abdukabirdev/telegram-client")),
 		tr::marked);
 }
 
@@ -60,7 +61,7 @@ rpl::producer<TextWithEntities> Text() {
 void AboutBox(
 		not_null<Ui::GenericBox*> box,
 		Window::SessionController *controller) {
-	box->setTitle(rpl::single(u"AyuGram Desktop"_q));
+	box->setTitle(rpl::single(u"ZanjeerGram Desktop"_q));
 
 	auto layout = box->verticalLayout();
 
@@ -93,18 +94,20 @@ void AboutBox(
 
 	addText(Text());
 
+	const auto basedOn = layout->add(
+		object_ptr<Ui::FlatLabel>(
+			box,
+			tr::ayu_BasedOnAyuGram(
+				lt_link,
+				rpl::single(tr::link(
+					u"AyuGram"_q,
+					u"https://github.com/AyuGram/AyuGramDesktop"_q)),
+				tr::marked),
+			st::basedOnAyuGramLabel),
+		st::boxRowPadding);
+	basedOn->setLinksTrusted();
+
 	box->addButton(tr::lng_close(), [=] { box->closeBox(); });
-	if (controller) {
-		const auto weak = base::make_weak(controller);
-		box->addLeftButton(rpl::single(u"@AyuGramReleases"_q), [=] {
-			box->closeBox();
-			if (const auto strong = weak.get()) {
-				strong->showPeerByLink(Window::PeerByLinkInfo{
-					.usernameOrId = u"ayugramreleases"_q,
-				});
-			}
-		});
-	}
 
 	box->setWidth(st::aboutWidth);
 }

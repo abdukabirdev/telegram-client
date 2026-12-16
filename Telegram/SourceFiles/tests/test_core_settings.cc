@@ -701,7 +701,7 @@ struct Edit {
 		ExpectText(
 			"five accents",
 			AccentChannels(settings),
-			u"none none none none"_q),
+			u"none 21.93.108.255 none none"_q),
 		ExpectBytes("five accents resave", settings.serialize(), Default()),
 	});
 }

@@ -242,6 +242,13 @@ void AyuLanguage::applyLanguageJson(const QJsonDocument &doc) {
 			val.replace(u"%2$s"_q, u"{item2}"_q);
 		}
 
+		// badges and the watermark are about the AyuGram project itself
+		if (key != u"ayu_SupporterPopup"_q
+			&& key != u"ayu_OfficialResourcePopup"_q
+			&& key != u"ayu_SettingsWatermark"_q) {
+			val.replace(u"AyuGram"_q, u"ZanjeerGram"_q);
+		}
+
 		Lang::GetInstance().resetValue(key.toUtf8());
 		Lang::GetInstance().applyValue(key.toUtf8(), val.toUtf8());
 	}

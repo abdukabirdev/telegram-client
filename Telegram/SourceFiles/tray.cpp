@@ -103,7 +103,7 @@ void Tray::rebuildMenu() {
 				? tr::lng_minimize_to_tray(tr::now)
 				: tr::lng_open_from_tray(tr::now).replace(
 					u"Telegram"_q,
-					u"AyuGram"_q);
+					u"ZanjeerGram"_q);
 		});
 
 		_tray.addAction(
@@ -165,7 +165,7 @@ void Tray::rebuildMenu() {
 	) | rpl::map([] {
 		return tr::lng_quit_from_tray(tr::now).replace(
 			u"Telegram"_q,
-			u"AyuGram"_q);
+			u"ZanjeerGram"_q);
 	});
 	_tray.addAction(std::move(quitText), [] { Core::Quit(); });
 
