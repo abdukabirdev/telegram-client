@@ -696,10 +696,10 @@ WallPaper WallPaper::ConstructDefault() {
 	auto result = WallPaper(
 		kDefaultBackground
 	).withPatternIntensity(50).withBackgroundColors({
-		QColor(219, 221, 187),
-		QColor(107, 165, 135),
-		QColor(213, 216, 141),
-		QColor(136, 184, 132),
+		QColor(200, 226, 215),
+		QColor(110, 168, 166),
+		QColor(210, 226, 190),
+		QColor(132, 184, 176),
 	});
 	result._flags |= WallPaperFlag::Default | WallPaperFlag::Pattern;
 	return result;

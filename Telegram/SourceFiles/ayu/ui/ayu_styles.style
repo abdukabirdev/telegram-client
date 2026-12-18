@@ -18,6 +18,8 @@ iconPickerSelectedRounding: 12px;
 iconPickerImagePadding: 4px;
 iconPickerIconSize: 64px;
 
+zanjeerIntroGreetingSkip: 16px;
+
 recentStickersLimitPadding: margins(22px, 4px, 22px, 8px);
 imageViewInnerPadding: margins(16px, 16px, 16px, 16px);
 

@@ -746,7 +746,7 @@ private:
 	rpl::variable<bool> _improveLinkPreviews = false;
 	rpl::variable<bool> _crashReporting = true;
 	rpl::variable<bool> _reduceNetworkActivity = false;
-	rpl::variable<int> _avatarCorners = 23;
+	rpl::variable<int> _avatarCorners = 14;
 	rpl::variable<bool> _singleCornerRadius = false;
 	rpl::variable<bool> _streamerMode = false;
 

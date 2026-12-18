@@ -35,7 +35,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_intro.h"
 
 // AyuGram includes
+#include "ayu/ui/ayu_logo.h"
 #include "main/main_domain.h"
+
+#include "styles/style_ayu_styles.h"
 
 
 namespace Intro {
@@ -63,7 +66,7 @@ namespace {
 }
 
 [[nodiscard]] QColor QrActiveColor() {
-	return QColor(0x40, 0xA7, 0xE3); // Default windowBgActive.
+	return QColor(0x14, 0x5C, 0x6B); // Default windowBgActive.
 }
 
 [[nodiscard]] not_null<Ui::RpWidget*> PrepareQrWidget(
@@ -126,7 +129,7 @@ namespace {
 	std::move(
 		palettes
 	) | rpl::map([] {
-		return TelegramLogoImage();
+		return AyuAssets::currentAppLogo();
 	}) | rpl::on_next([=](QImage &&image) {
 		state->center = std::move(image);
 	}, result->lifetime());
@@ -311,6 +314,23 @@ void QrWidget::setupControls() {
 			(size.width() - codeWidth) / 2,
 			contentTop() + st::introQrTop);
 	}, code->lifetime());
+
+	const auto greeting = Ui::CreateChild<Ui::FlatLabel>(
+		this,
+		tr::ayu_ZanjeerIntroGreeting(),
+		st::introQrTitle);
+	rpl::combine(
+		sizeValue(),
+		greeting->heightValue()
+	) | rpl::on_next([=](QSize size, int height) {
+		greeting->resizeToWidth(st::introQrTitleWidth);
+		greeting->moveToLeft(
+			(size.width() - greeting->width()) / 2,
+			(contentTop()
+				+ st::introQrTop
+				- st::zanjeerIntroGreetingSkip
+				- greeting->height()));
+	}, greeting->lifetime());
 
 	const auto title = Ui::CreateChild<Ui::FlatLabel>(
 		this,
