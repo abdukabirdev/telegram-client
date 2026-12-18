@@ -1218,6 +1218,7 @@ mac:
 win:
 depends:patches/ffmpeg.patch
     git apply ../patches/ffmpeg.patch
+    git apply ../../../tdesktop/Telegram/build/prepare/ffmpeg-msvc-locale.patch
 
     SET PATH=%THIRDPARTY_DIR%\\msys64\\usr\\bin;%PATH%
     SET CHERE_INVOKING=enabled_from_arguments
