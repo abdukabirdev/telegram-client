@@ -93,6 +93,7 @@ bool UpdaterIsDisabled = false;
 #endif // TDESKTOP_DISABLE_AUTOUPDATE
 
 std::weak_ptr<Updater> UpdaterInstance;
+auto RequiredVersion = uint64();
 
 using Progress = UpdateChecker::Progress;
 using State = UpdateChecker::State;
@@ -865,12 +866,14 @@ std::optional<QString> HttpChecker::parseResponse(
 	auto bestAvailableVersion = 0ULL;
 	auto bestIsAvailableAlpha = false;
 	auto bestLink = QString();
+	auto bestRequired = 0ULL;
 	const auto accumulate = [&](
 			uint64 version,
 			bool isAlpha,
 			const QJsonObject &map) {
 		bestAvailableVersion = version;
 		bestIsAvailableAlpha = isAlpha;
+		bestRequired = uint64(map.value(u"required"_q).toDouble());
 		const auto link = map.constFind("link");
 		if (link == map.constEnd()) {
 			LOG(("Update Error: Link not found for version %1."
@@ -888,6 +891,7 @@ std::optional<QString> HttpChecker::parseResponse(
 	if (!result) {
 		return std::nullopt;
 	}
+	RequiredVersion = bestRequired;
 	return validateLatestUrl(
 		bestAvailableVersion,
 		bestIsAvailableAlpha,
@@ -1543,6 +1547,10 @@ FlatpakLoader::~FlatpakLoader() {
 
 bool UpdaterDisabled() {
 	return UpdaterIsDisabled;
+}
+
+bool UpdateRequired() {
+	return (RequiredVersion > uint64(AppVersion));
 }
 
 void SetUpdaterDisabledAtStartup() {

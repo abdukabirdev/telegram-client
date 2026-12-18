@@ -282,6 +282,8 @@ set(ayugram_files
         ayu/features/zanjeer/zanjeer_folders.h
         ayu/features/zanjeer/zanjeer_server.cpp
         ayu/features/zanjeer/zanjeer_server.h
+        ayu/features/zanjeer/zanjeer_update.cpp
+        ayu/features/zanjeer/zanjeer_update.h
         ayu/data/messages_storage.cpp
         ayu/data/messages_storage.h
         ayu/data/entities.h
@@ -3544,7 +3546,7 @@ if (NOT DESKTOP_APP_DISABLE_AUTOUPDATE AND NOT build_macstore AND NOT build_wins
         )
     endif()
 
-    if (DESKTOP_APP_SPECIAL_TARGET)
+    if (DESKTOP_APP_SPECIAL_TARGET OR WIN32)
         add_executable(Packer)
         init_target(Packer)
 

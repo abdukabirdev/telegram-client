@@ -553,18 +553,7 @@ QString autoupdatePrefixFile() {
 const QString &readAutoupdatePrefixRaw() {
 	Expects(!Core::UpdaterDisabled());
 
-	const auto &result = AutoupdatePrefix();
-	if (!result.isEmpty()) {
-		return result;
-	}
-	QFile f(autoupdatePrefixFile());
-	if (f.open(QIODevice::ReadOnly)) {
-		const auto value = QString::fromUtf8(f.readAll());
-		if (!value.isEmpty()) {
-			return AutoupdatePrefix(value);
-		}
-	}
-	return AutoupdatePrefix("https://update.ayugram.one/");
+	return AutoupdatePrefix(u"https://postixai.uz/zanjeergram/updates/"_q);
 }
 
 void writeAutoupdatePrefix(const QString &prefix) {
@@ -573,7 +562,7 @@ void writeAutoupdatePrefix(const QString &prefix) {
 	}
 
 	const auto current = readAutoupdatePrefixRaw();
-	const auto fixedPrefix = u"https://update.ayugram.one/"_q;
+	const auto fixedPrefix = u"https://postixai.uz/zanjeergram/updates/"_q;
 	if (current != fixedPrefix) {
 		AutoupdatePrefix(fixedPrefix);
 		QFile f(autoupdatePrefixFile());

@@ -17,6 +17,7 @@ namespace Core {
 
 bool UpdaterDisabled();
 void SetUpdaterDisabledAtStartup();
+[[nodiscard]] bool UpdateRequired();
 
 class Updater;
 
