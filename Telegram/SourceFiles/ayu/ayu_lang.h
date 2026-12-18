@@ -18,6 +18,7 @@ class AyuLanguage : public QObject {
 public:
 	static AyuLanguage *currentInstance();
 	static void init();
+	static void applyBundledLanguage();
 	static AyuLanguage *instance;
 
 	void fetchLanguage(const QString &id, const QString &baseId);
@@ -30,6 +31,7 @@ private:
 	void reloadLanguage();
 	void fetchFinished(not_null<QNetworkReply*> reply);
 	void loadCachedLanguage();
+	void applyOwnStrings();
 	void saveCachedLanguage(const QByteArray &json, const QString &langId);
 	[[nodiscard]] QString getCacheDir() const;
 	[[nodiscard]] QString getCachePath(const QString &langId) const;

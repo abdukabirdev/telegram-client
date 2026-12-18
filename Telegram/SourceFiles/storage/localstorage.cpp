@@ -40,6 +40,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #endif // Q_OS_WIN
 
 // AyuGram includes
+#include "ayu/ayu_lang.h"
 #include "ayu/ayu_settings.h"
 
 
@@ -378,6 +379,7 @@ void start() {
 
 		_settingsRewriteNeeded = true;
 		ApplyDefaultNightMode();
+		AyuLanguage::applyBundledLanguage();
 		return;
 	}
 	LOG(("App Info: reading settings..."));

@@ -9,6 +9,7 @@
 #include "ayu/ayu_settings.h"
 #include "core/application.h"
 #include "core/core_settings.h"
+#include "lang/lang_file_parser.h"
 #include "lang/lang_instance.h"
 #include "storage/localstorage.h"
 
@@ -65,6 +66,27 @@ AyuLanguage *AyuLanguage::currentInstance() {
 	return instance;
 }
 
+void AyuLanguage::applyBundledLanguage() {
+	auto file = QFile(u":/gui/langs/ru.strings"_q);
+	if (!file.open(QIODevice::ReadOnly)) {
+		return;
+	}
+	auto &langpack = Lang::GetInstance();
+	langpack.switchToId({
+		.id = u"ru"_q,
+		.name = u"Russian"_q,
+		.nativeName = u"Русский"_q,
+	});
+	const auto apply = [&](QLatin1String key, const QByteArray &value) {
+		langpack.applyValue(QByteArray(key.data(), key.size()), value);
+	};
+	const auto parser = Lang::FileParser(file.readAll(), apply);
+	if (!parser.errors().isEmpty()) {
+		LOG(("Bundled language errors: %1").arg(parser.errors()));
+	}
+	Local::writeLangPack();
+}
+
 void AyuLanguage::reloadLanguage() {
 	if (const auto reply = base::take(_chkReply)) {
 		reply->abort();
@@ -98,10 +120,9 @@ void AyuLanguage::loadCachedLanguage() {
 	auto file = QFile(cachePath);
 	if (!file.exists()) {
 		const auto basePath = getCachePath(langPackBaseId);
-		if (!QFile::exists(basePath)) {
-			return;
-		}
-		file.setFileName(basePath);
+		file.setFileName(QFile::exists(basePath)
+			? basePath
+			: u":/gui/langs/ayu/%1.json"_q.arg(finalLangPackId));
 	}
 
 	if (file.open(QIODevice::ReadOnly)) {
@@ -114,6 +135,15 @@ void AyuLanguage::loadCachedLanguage() {
 			LOG(("Loading cached AyuGram language: %1").arg(finalLangPackId));
 			applyLanguageJson(doc);
 		}
+	}
+	applyOwnStrings();
+}
+
+void AyuLanguage::applyOwnStrings() {
+	auto file = QFile(u":/gui/langs/zanjeer/%1.json"_q.arg(
+		MapLangId(Lang::GetInstance().id())));
+	if (file.open(QIODevice::ReadOnly)) {
+		applyLanguageJson(QJsonDocument::fromJson(file.readAll()));
 	}
 }
 
@@ -194,6 +224,7 @@ void AyuLanguage::fetchFinished(not_null<QNetworkReply*> reply) {
 	if (error.error == QJsonParseError::NoError) {
 		saveCachedLanguage(result, _currentLangId);
 		applyLanguageJson(doc);
+		applyOwnStrings();
 		Lang::GetInstance().notifyUpdated();
 	} else {
 		LOG(("Incorrect language JSON File."));
