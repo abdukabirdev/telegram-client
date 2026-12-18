@@ -6,6 +6,7 @@
 // Copyright @Radolyn, 2026
 #include "ayu/ayu_url_handlers.h"
 
+#include "ayu/features/zanjeer/zanjeer_folders.h"
 #include "ayu/ui/settings/settings_main.h"
 #include "ayu/utils/telegram_helpers.h"
 #include "base/qthelp_url.h"
@@ -13,13 +14,12 @@
 #include "core/application.h"
 #include "data/data_session.h"
 #include "data/data_user.h"
+#include "lang_auto.h"
 #include "main/main_session.h"
+#include "mainwindow.h"
 #include "settings/settings_builder.h"
 #include "ui/boxes/confirm_box.h"
-#include "ui/boxes/donate_info_box.h"
 #include "window/window_controller.h"
-#include "lang_auto.h"
-#include "mainwindow.h"
 
 #include <QtGui/QDesktopServices>
 
@@ -136,14 +136,15 @@ bool HandleAyu(
 	return true;
 }
 
-bool HandleSupport(
+bool HandleZanjeerFolder(
 		Window::SessionController *controller,
 		const Match &match,
 		const QVariant &context) {
 	if (!controller) {
 		return false;
 	}
-	controller->show(Box(Ui::FillDonateInfoBox, controller));
+	Zanjeer::ShowImportFolderBox(controller, match->captured(1));
+	controller->window().activate();
 	return true;
 }
 

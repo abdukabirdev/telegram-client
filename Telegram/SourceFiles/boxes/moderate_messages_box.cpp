@@ -76,6 +76,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_moderate_messages_box.h"
 #include "styles/style_window.h"
 
+// AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_folders.h"
+
+
 base::options::toggle ModerateCommonGroups({
 	.id = kModerateCommonGroups,
 	.name = "Ban users from several groups at once.",
@@ -443,6 +447,9 @@ void RemoveChatFromFilters(not_null<PeerData*> peer) {
 			MTP_flags(MTPDupdateDialogFilter::Flag::f_filter),
 			MTP_int(filter.id()),
 			tl));
+		if (Zanjeer::IsLocalFilter(filter.id())) {
+			continue;
+		}
 		peer->session().api().request(MTPmessages_UpdateDialogFilter(
 			MTP_flags(MTPmessages_UpdateDialogFilter::Flag::f_filter),
 			MTP_int(filter.id()),

@@ -55,6 +55,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_settings.h"
 #include "styles/style_stickers_box.h"
 
+// AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_folders.h"
+
+
 namespace Settings {
 namespace {
 
@@ -611,8 +615,13 @@ not_null<Ui::VerticalLayout*> SetupFoldersList(
 	if (highlights) {
 		highlights->push_back({ u"folders/create"_q, { createButton.get() } });
 	}
-	createButton->setClickedCallback([=] {
-		if (showLimitReached()) {
+	const auto createLocalButton = AddButtonWithIcon(
+		container,
+		tr::ayu_ZanjeerFolderCreateLocal(),
+		st::settingsButtonActive,
+		{ &st::settingsIconAdd, IconType::Round, &st::windowBgActive });
+	const auto create = [=](Data::ChatFilter filter) {
+		if (!Zanjeer::IsLocalFilter(filter.id()) && showLimitReached()) {
 			return;
 		}
 		const auto created = std::make_shared<FilterRowButton*>(nullptr);
@@ -633,9 +642,14 @@ not_null<Ui::VerticalLayout*> SetupFoldersList(
 		controller->window().show(Box(
 			EditFilterBox,
 			controller,
-			Data::ChatFilter(),
+			filter,
 			crl::guard(container, doneCallback),
 			crl::guard(container, saveAnd)));
+	};
+	createButton->setClickedCallback([=] { create(Data::ChatFilter()); });
+	createLocalButton->setClickedCallback([=] {
+		create(Data::ChatFilter().withId(
+			Zanjeer::AllocateLocalFilterId(session)));
 	});
 
 	const auto prepareGoodIdsForNewFilters = [=] {
@@ -655,7 +669,8 @@ not_null<Ui::VerticalLayout*> SetupFoldersList(
 			if (row.removed) {
 				continue;
 			} else if (!id
-				|| !ranges::contains(list, id, &Data::ChatFilter::id)) {
+				|| (!Zanjeer::IsLocalFilter(id)
+					&& !ranges::contains(list, id, &Data::ChatFilter::id))) {
 				result.emplace(row.button, chooseNextId());
 			}
 		}
@@ -715,6 +730,10 @@ not_null<Ui::VerticalLayout*> SetupFoldersList(
 					MTPchatlists_LeaveChatlist(
 						MTP_inputChatlistDialogFilter(MTP_int(newId)),
 						MTP_vector<MTPInputPeer>(std::move(inputs))));
+			} else if (Zanjeer::IsLocalFilter(newId)) {
+				if (!removed) {
+					order.push_back(newId);
+				}
 			} else {
 				const auto request = MTPmessages_UpdateDialogFilter(
 					MTP_flags(removed

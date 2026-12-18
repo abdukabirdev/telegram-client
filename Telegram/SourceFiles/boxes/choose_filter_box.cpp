@@ -39,6 +39,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_media_player.h" // mediaPlayerMenuCheck
 #include "styles/style_menu_icons.h"
 
+// AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_folders.h"
+
+
 namespace {
 
 [[nodiscard]] QImage Icon(
@@ -213,11 +217,9 @@ void ChangeFilterById(
 		const auto was = *i;
 		const auto filter = ChangedFilter(was, history, add);
 		history->owner().chatsFilters().set(filter);
-		history->session().api().request(MTPmessages_UpdateDialogFilter(
-			MTP_flags(MTPmessages_UpdateDialogFilter::Flag::f_filter),
-			MTP_int(filter.id()),
-			filter.tl()
-		)).done([=, chat = history->peer->name(), name = filter.title()] {
+		const auto chat = history->peer->name();
+		const auto name = filter.title();
+		const auto done = [=] {
 			const auto account = not_null(&history->session().account());
 			if (const auto controller = Core::App().windowFor(account)) {
 				const auto isStatic = name.isStatic;
@@ -237,7 +239,16 @@ void ChangeFilterById(
 					}),
 				});
 			}
-		}).fail([=](const MTP::Error &error) {
+		};
+		if (Zanjeer::IsLocalFilter(filterId)) {
+			done();
+			return;
+		}
+		history->session().api().request(MTPmessages_UpdateDialogFilter(
+			MTP_flags(MTPmessages_UpdateDialogFilter::Flag::f_filter),
+			MTP_int(filter.id()),
+			filter.tl()
+		)).done(done).fail([=](const MTP::Error &error) {
 			LOG(("API Error: failed to %1 a dialog to a folder. %2")
 				.arg(add ? u"add"_q : u"remove"_q)
 				.arg(error.type()));

@@ -30,7 +30,7 @@ bool HandleAyu(
 	const Match &match,
 	const QVariant &context);
 
-bool HandleSupport(
+bool HandleZanjeerFolder(
 	Window::SessionController *controller,
 	const Match &match,
 	const QVariant &context);

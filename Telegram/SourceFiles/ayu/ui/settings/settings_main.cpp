@@ -6,7 +6,7 @@
 // Copyright @Radolyn, 2026
 #include "ayu/ui/settings/settings_main.h"
 
-#include "lang_auto.h"
+#include "ayu/features/zanjeer/zanjeer_server.h"
 #include "ayu/ui/settings/settings_appearance.h"
 #include "ayu/ui/settings/settings_ayu.h"
 #include "ayu/ui/settings/settings_chats.h"
@@ -17,6 +17,8 @@
 #include "ayu/ayu_settings.h"
 #include "core/version.h"
 #include "data/data_chat_participant_status.h"
+#include "lang/lang_text_entity.h"
+#include "lang_auto.h"
 #include "settings/sections/settings_main.h"
 #include "settings/settings_builder.h"
 #include "settings/settings_common.h"
@@ -94,12 +96,7 @@ void BuildVersionInfo(SectionBuilder &builder) {
 	builder.add([](const WidgetContext &ctx) -> SectionBuilder::WidgetToAdd {
 		auto label = object_ptr<Ui::FlatLabel>(
 			ctx.container,
-			tr::ayu_BasedOnAyuGram(
-				lt_link,
-				rpl::single(tr::link(
-					u"AyuGram"_q,
-					u"https://github.com/AyuGram/AyuGramDesktop"_q)),
-				tr::marked),
+			Zanjeer::DeveloperText(),
 			st::basedOnAyuGramLabel);
 		label->setLinksTrusted();
 		return {

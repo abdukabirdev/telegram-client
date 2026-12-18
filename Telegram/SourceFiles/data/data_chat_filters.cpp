@@ -26,6 +26,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "ui/ui_utility.h"
 
 // AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_folders.h"
 #include "ayu/ayu_settings.h"
 
 
@@ -520,6 +521,7 @@ void ChatFilters::requestToggleTags(bool value, Fn<void()> fail) {
 void ChatFilters::received(const QVector<MTPDialogFilter> &list) {
 	// AyuGram hideAllChatsFolder
 	const auto &settings = AyuSettings::getInstance();
+	auto local = Zanjeer::TakeLocalFilters(_list);
 
 	auto position = 0;
 	auto changed = false;
@@ -555,6 +557,7 @@ void ChatFilters::received(const QVector<MTPDialogFilter> &list) {
 		&& !ranges::contains(begin(_list), end(_list), 0, &ChatFilter::id)) {
 		_list.insert(begin(_list), ChatFilter());
 	}
+	Zanjeer::InsertLocalFilters(&_owner->session(), _list, std::move(local));
 	if (changed || !_loaded || _reloading) {
 		_loaded = true;
 		_reloading = false;
@@ -921,15 +924,19 @@ void ChatFilters::saveOrder(
 	api->request(_saveOrderRequestId).cancel();
 
 	auto ids = QVector<MTPint>();
+	auto cloudIds = QVector<MTPint>();
 	ids.reserve(order.size());
 	for (const auto id : order) {
 		ids.push_back(MTP_int(id));
+		if (!Zanjeer::IsLocalFilter(id)) {
+			cloudIds.push_back(MTP_int(id));
+		}
 	}
 	const auto wrapped = MTP_vector<MTPint>(ids);
 
 	apply(MTP_updateDialogFilterOrder(wrapped));
 	_saveOrderRequestId = api->request(MTPmessages_UpdateDialogFiltersOrder(
-		wrapped
+		MTP_vector<MTPint>(cloudIds)
 	)).afterRequest(_saveOrderAfterId).send();
 }
 

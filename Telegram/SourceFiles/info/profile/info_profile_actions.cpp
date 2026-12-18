@@ -123,11 +123,13 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtGui/QClipboard>
 
 // AyuGram includes
-#include "ayu/ayu_settings.h"
+#include "ayu/features/zanjeer/zanjeer_server.h"
 #include "ayu/ui/utils/ayu_profile_values.h"
 #include "ayu/utils/telegram_helpers.h"
+#include "ayu/ayu_settings.h"
 #include "ui/text/text_entity.h"
 #include "ui/widgets/tooltip.h"
+
 #include "styles/style_ayu_styles.h"
 
 
@@ -1902,8 +1904,16 @@ BlockPart DetailsFiller::makeInfo() {
 			) | rpl::map([](TextWithEntities &&text) {
 				return Ui::Text::Code(text.text);
 			});
+			auto idLabelText = rpl::producer<QString>(
+				Zanjeer::UsesAppValue(user) | rpl::map([=](bool uses) {
+					return uses
+						? (idLabel
+							+ u" · "_q
+							+ tr::ayu_ZanjeerUsesApp(tr::now))
+						: idLabel;
+				}));
 			auto idInfo = addInfoOneLine(
-				rpl::single(idLabel),
+				std::move(idLabelText),
 				std::move(idDrawableText),
 				tr::ayu_ContextCopyID(tr::now));
 

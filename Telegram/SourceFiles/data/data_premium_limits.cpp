@@ -10,6 +10,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "main/main_app_config.h"
 #include "main/main_session.h"
 
+// AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_folders.h"
+
+
 namespace Data {
 
 PremiumLimits::PremiumLimits(not_null<Main::Session*> session)
@@ -61,9 +65,10 @@ int PremiumLimits::dialogFiltersPremium() const {
 	return appConfigLimit("dialog_filters_limit_premium", 30);
 }
 int PremiumLimits::dialogFiltersCurrent() const {
-	return isPremium()
+	const auto server = isPremium()
 		? dialogFiltersPremium()
 		: dialogFiltersDefault();
+	return server + Zanjeer::LocalFiltersCount(_session);
 }
 
 int PremiumLimits::dialogShareableFiltersDefault() const {

@@ -21,6 +21,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 #include "styles/style_layers.h"
 
+// AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_folders.h"
+
+
 namespace Api {
 namespace {
 
@@ -33,7 +37,9 @@ void RemoveChatFilter(
 		MTP_flags(MTPDupdateDialogFilter::Flag(0)),
 		MTP_int(filterId),
 		MTPDialogFilter()));
-	if (leave.empty()) {
+	if (Zanjeer::IsLocalFilter(filterId)) {
+		return;
+	} else if (leave.empty()) {
 		api->request(MTPmessages_UpdateDialogFilter(
 			MTP_flags(MTPmessages_UpdateDialogFilter::Flag(0)),
 			MTP_int(filterId),

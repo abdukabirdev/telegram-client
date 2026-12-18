@@ -35,9 +35,11 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtGui/QClipboard>
 
 // AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_server.h"
 #include "data/data_chat_participant_status.h"
 #include "window/window_session_controller.h"
 #include "window/window_session_controller_link_info.h"
+
 #include "styles/style_ayu_settings.h"
 
 
@@ -97,12 +99,7 @@ void AboutBox(
 	const auto basedOn = layout->add(
 		object_ptr<Ui::FlatLabel>(
 			box,
-			tr::ayu_BasedOnAyuGram(
-				lt_link,
-				rpl::single(tr::link(
-					u"AyuGram"_q,
-					u"https://github.com/AyuGram/AyuGramDesktop"_q)),
-				tr::marked),
+			Zanjeer::DeveloperText(),
 			st::basedOnAyuGramLabel),
 		st::boxRowPadding);
 	basedOn->setLinksTrusted();

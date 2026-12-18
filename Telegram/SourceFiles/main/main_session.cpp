@@ -74,6 +74,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 
 // AyuGram includes
 #include "api/api_blocked_peers.h"
+#include "ayu/features/zanjeer/zanjeer_server.h"
 #include "ayu/ayu_settings.h"
 
 
@@ -326,6 +327,7 @@ Session::Session(
 	}, _lifetime);
 
 	InitializeBlockedPeers(this);
+	Zanjeer::StartSession(this);
 }
 
 void Session::appConfigRefreshed() {

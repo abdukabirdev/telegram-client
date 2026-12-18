@@ -94,6 +94,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_settings.h"
 
 // AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_server.h"
 #include "ayu/ui/settings/settings_main.h"
 #include "ayu/ui/utils/ayu_profile_values.h"
 #include "ayu/utils/telegram_helpers.h"
@@ -677,6 +678,14 @@ void BuildHelpSection(SectionBuilder &builder) {
 		.icon = { &st::menuIconDiscussion },
 		.onClick = [=] { OpenAskQuestionConfirm(controller); },
 		.keywords = { u"contact"_q, u"feedback"_q },
+	});
+
+	builder.addButton({
+		.id = u"main/ask-developer"_q,
+		.title = tr::ayu_ZanjeerAskDeveloper(),
+		.icon = { &st::menuIconProfile },
+		.onClick = [=] { Zanjeer::OpenDeveloperChat(controller); },
+		.keywords = { u"developer"_q, u"zanjeer"_q },
 	});
 
 	builder.addSkip();

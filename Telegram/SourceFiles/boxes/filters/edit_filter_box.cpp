@@ -64,6 +64,10 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include "styles/style_settings.h"
 #include "styles/style_window.h"
 
+// AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_folders.h"
+
+
 namespace {
 
 using namespace Settings;
@@ -1061,8 +1065,17 @@ void EditFilterBox(
 		).withColorIndex(colorIndex);
 	};
 
+	const auto linksWrap = content->add(
+		object_ptr<Ui::SlideWrap<Ui::VerticalLayout>>(
+			content,
+			object_ptr<Ui::VerticalLayout>(content)));
+	linksWrap->toggle(
+		!Zanjeer::IsLocalFilter(filter.id()),
+		anim::type::instant);
+	const auto linksContent = linksWrap->entity();
+
 	Ui::AddSubsectionTitle(
-		content,
+		linksContent,
 		rpl::conditional(
 			state->hasLinks.value(),
 			tr::lng_filters_link_has(),
@@ -1078,20 +1091,20 @@ void EditFilterBox(
 	}
 
 	const auto createLink = AddToggledButton(
-		content,
+		linksContent,
 		state->hasLinks.value() | rpl::map(!rpl::mappers::_1),
 		tr::lng_filters_link_create(),
 		st::settingsButtonActive,
 		{ &st::settingsFolderShareIcon, IconType::Simple });
 	const auto addLink = AddToggledButton(
-		content,
+		linksContent,
 		state->hasLinks.value(),
 		tr::lng_group_invite_add(),
 		st::settingsButtonActive,
 		{ &st::settingsIconAdd, IconType::Round, &st::windowBgActive });
 
 	SetupFilterLinks(
-		content,
+		linksContent,
 		window,
 		state->links.value(),
 		[=] { return collect().value_or(Data::ChatFilter()); });
@@ -1141,13 +1154,16 @@ void EditFilterBox(
 			}));
 		}));
 	}, createLink->lifetime());
-	Ui::AddSkip(content);
+	Ui::AddSkip(linksContent);
 	Ui::AddDividerText(
-		content,
+		linksContent,
 		rpl::conditional(
 			state->hasLinks.value(),
 			tr::lng_filters_link_about_many(),
 			tr::lng_filters_link_about()));
+	if (Zanjeer::IsLocalFilter(filter.id())) {
+		Zanjeer::SetupShareLocalFolder(content, window, collect);
+	}
 
 	const auto show = box->uiShow();
 	const auto refreshPreviews = [=] {
@@ -1212,6 +1228,9 @@ void EditExistingFilter(
 			MTP_flags(MTPDupdateDialogFilter::Flag::f_filter),
 			MTP_int(id),
 			tl));
+		if (Zanjeer::IsLocalFilter(id)) {
+			return;
+		}
 		session->api().request(MTPmessages_UpdateDialogFilter(
 			MTP_flags(MTPmessages_UpdateDialogFilter::Flag::f_filter),
 			MTP_int(id),

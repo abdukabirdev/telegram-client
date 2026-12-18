@@ -84,6 +84,7 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtGui/QGuiApplication>
 
 // AyuGram includes
+#include "ayu/features/zanjeer/zanjeer_folders.h"
 #include "ayu/ayu_url_handlers.h"
 
 
@@ -2000,8 +2001,8 @@ const std::vector<LocalUrlHandler> &LocalUrlHandlers() {
 			AyuUrlHandlers::HandleAyu
 		},
 		{
-			u"^(support|donate)$"_q,
-			AyuUrlHandlers::HandleSupport
+			u"^zanjeer_folder/?\\?(.+)(#|$)"_q,
+			AyuUrlHandlers::HandleZanjeerFolder
 		},
 		{
 			u"^([^\\?]+)(\\?|#|$)"_q,
@@ -2094,6 +2095,10 @@ QString TryConvertUrlToLocal(QString url) {
 		return u"tg://sendgrams?startapp="_q
 			+ Wallet::TonConnectStartParam(
 				(query < 0) ? QString() : url.mid(query + 1));
+	}
+	if (const auto folder = Zanjeer::ConvertFolderLink(url)
+		; !folder.isEmpty()) {
+		return folder;
 	}
 
 	using namespace qthelp;

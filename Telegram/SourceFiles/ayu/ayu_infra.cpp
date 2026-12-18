@@ -8,6 +8,7 @@
 
 #include "ayu/data/ayu_database.h"
 #include "ayu/features/translator/ayu_translator.h"
+#include "ayu/features/zanjeer/zanjeer_server.h"
 #include "ayu/ui/ayu_logo.h"
 #include "ayu/utils/rc_manager.h"
 #include "ayu/ayu_lang.h"
@@ -83,6 +84,7 @@ void init() {
 	InitWorker();
 	InitRCManager();
 	InitTranslator();
+	Zanjeer::Start();
 }
 
 } // namespace AyuInfra
