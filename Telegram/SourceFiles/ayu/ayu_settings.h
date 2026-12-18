@@ -163,11 +163,11 @@ public:
 private:
 	friend class AyuSettings;
 
-	rpl::variable<bool> _sendReadMessages = true;
-	rpl::variable<bool> _sendReadStories = true;
-	rpl::variable<bool> _sendOnlinePackets = true;
-	rpl::variable<bool> _sendUploadProgress = true;
-	rpl::variable<bool> _sendOfflinePacketAfterOnline = false;
+	rpl::variable<bool> _sendReadMessages = false;
+	rpl::variable<bool> _sendReadStories = false;
+	rpl::variable<bool> _sendOnlinePackets = false;
+	rpl::variable<bool> _sendUploadProgress = false;
+	rpl::variable<bool> _sendOfflinePacketAfterOnline = true;
 	rpl::variable<bool> _markReadAfterAction = true;
 	rpl::variable<bool> _useScheduledMessages = false;
 	rpl::variable<SendWithoutSoundOption> _sendWithoutSound = SendWithoutSoundOption::Never;

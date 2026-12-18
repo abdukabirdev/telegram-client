@@ -238,11 +238,14 @@ void to_json(nlohmann::json &j, const GhostModeAccountSettings &s) {
 }
 
 void from_json(const nlohmann::json &j, GhostModeAccountSettings &s) {
-	s._sendReadMessages = ValueOr(j, "sendReadMessages", true);
-	s._sendReadStories = ValueOr(j, "sendReadStories", true);
-	s._sendOnlinePackets = ValueOr(j, "sendOnlinePackets", true);
-	s._sendUploadProgress = ValueOr(j, "sendUploadProgress", true);
-	s._sendOfflinePacketAfterOnline = ValueOr(j, "sendOfflinePacketAfterOnline", false);
+	s._sendReadMessages = ValueOr(j, "sendReadMessages", false);
+	s._sendReadStories = ValueOr(j, "sendReadStories", false);
+	s._sendOnlinePackets = ValueOr(j, "sendOnlinePackets", false);
+	s._sendUploadProgress = ValueOr(j, "sendUploadProgress", false);
+	s._sendOfflinePacketAfterOnline = ValueOr(
+		j,
+		"sendOfflinePacketAfterOnline",
+		true);
 	s._markReadAfterAction = ValueOr(j, "markReadAfterAction", true);
 	s._useScheduledMessages = ValueOr(j, "useScheduledMessages", false);
 	const auto sendWithoutSound = j.find("sendWithoutSound");
@@ -428,6 +431,19 @@ void AyuSettings::load() {
 			p["useGlobalGhostMode"] = true;
 
 			LOG(("AyuGramSettings: migrated ghost mode settings to per-account format"));
+		}
+		auto &ghosts = p["ghostModeSettings"];
+		if (!p.contains("ghostByDefault")
+			&& ghosts.is_object()
+			&& !ghosts.contains("0")) {
+			// settings from before ghost-by-default keep ghost mode off
+			ghosts["0"] = {
+				{"sendReadMessages", true},
+				{"sendReadStories", true},
+				{"sendOnlinePackets", true},
+				{"sendUploadProgress", true},
+				{"sendOfflinePacketAfterOnline", false},
+			};
 		}
 
 		try {
@@ -1154,6 +1170,7 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 
 	j = nlohmann::json{
 		{"ghostModeSettings", ghostAccounts},
+		{"ghostByDefault", true},
 		{"useGlobalGhostMode", s._useGlobalGhostMode.current()},
 		{"saveDeletedMessages", s._saveDeletedMessages.current()},
 		{"saveMessagesHistory", s._saveMessagesHistory.current()},
