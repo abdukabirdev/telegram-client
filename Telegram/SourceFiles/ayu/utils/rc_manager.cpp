@@ -22,16 +22,6 @@ constexpr auto kExteraUrl = "https://api.exteragram.app/api/v1/profiles/compact"
 constexpr auto kFetchTimeout = std::chrono::seconds(15);
 constexpr auto kRefreshInterval = 60 * 60 * 1000;
 
-void ReadNonEmptyString(
-		const QJsonObject &root,
-		const QString &key,
-		QString &to) {
-	const auto value = root.value(key).toString();
-	if (!value.isEmpty()) {
-		to = value;
-	}
-}
-
 } // namespace
 
 std::unordered_set<ID> default_developers = {
@@ -202,11 +192,6 @@ bool RCManager::applyResponse(const QByteArray &response) {
 			.text = badgeData.value("text").toString(),
 		};
 	}
-
-	ReadNonEmptyString(root, u"donateUsername"_q, _donateUsername);
-	ReadNonEmptyString(root, u"donateAmountUsd"_q, _donateAmountUsd);
-	ReadNonEmptyString(root, u"donateAmountTon"_q, _donateAmountTon);
-	ReadNonEmptyString(root, u"donateAmountRub"_q, _donateAmountRub);
 
 	_initialized = true;
 
