@@ -10058,3 +10058,6 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 "ayu_AboutText1" = "ToS breaking Telegram client based on {api_link}.";
 "ayu_UpdateAyuGram" = "Update ZanjeerGram";
 "ayu_UtilityRestartRequired" = "The app will close in 5 seconds.";
+"ayu_ZanjeerSeasonIcon" = "Seasonal icon";
+"ayu_ZanjeerReleasesPreview" = "ZanjeerGram news and updates";
+"ayu_ZanjeerSeasonIconAbout" = "When the company publishes a seasonal icon, for example a winter one, ZanjeerGram shows it instead of the chosen icon.";

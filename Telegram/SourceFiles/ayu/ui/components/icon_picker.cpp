@@ -8,17 +8,9 @@
 
 #include "ayu/ui/ayu_logo.h"
 #include "ayu/ayu_settings.h"
-#include "core/application.h"
-#include "main/main_domain.h"
-#include "tray.h"
 #include "ui/painter.h"
-#include "window/main_window.h"
 
 #include "styles/style_ayu_styles.h"
-
-#ifdef Q_OS_WIN
-#include "ayu/utils/windows_utils.h"
-#endif // Q_OS_WIN
 
 namespace {
 
@@ -26,33 +18,14 @@ constexpr auto kSelectDuration = crl::time(200);
 
 const auto kIcons = std::vector<QString>{
 	AyuAssets::DEFAULT_ICON,
-	AyuAssets::ALT_ICON,
-	AyuAssets::DISCORD_ICON,
-	AyuAssets::SPOTIFY_ICON,
-	AyuAssets::EXTERA_ICON,
-	AyuAssets::NOTHING_ICON,
-	AyuAssets::BARD_ICON,
-	AyuAssets::YAPLUS_ICON,
-	AyuAssets::WIN95_ICON,
-	AyuAssets::CHIBI_ICON,
-	AyuAssets::CHIBI2_ICON,
-	AyuAssets::EXTERA2_ICON,
+	AyuAssets::LIGHT_ICON,
+	AyuAssets::DARK_ICON,
+	AyuAssets::ORANGE_ICON,
+	AyuAssets::MONO_ICON,
 };
 
 const auto kRows = int(kIcons.size()) / IconPicker::kColumns
 	+ std::min(1, int(kIcons.size()) % IconPicker::kColumns);
-
-void ApplyIcon() {
-#ifdef Q_OS_WIN
-	AyuAssets::loadAppIco();
-	reloadAppIconFromTaskBar();
-#endif // Q_OS_WIN
-
-	Window::OverrideApplicationIcon(AyuAssets::currentAppLogo());
-	Core::App().refreshApplicationIcon();
-	Core::App().tray().updateIconCounters();
-	Core::App().domain().notifyUnreadBadgeChanged();
-}
 
 [[nodiscard]] int ColumnsInRow(int row) {
 	return std::min(
@@ -129,7 +102,7 @@ void IconPicker::paintEvent(QPaintEvent *e) {
 			auto opacity = 0.0f;
 			if (iconName == _wasSelected) {
 				opacity = 1.0f - _animation.value(1.0f);
-			} else if (iconName == AyuAssets::currentAppLogoName()) {
+			} else if (iconName == AyuSettings::getInstance().appIcon()) {
 				opacity = _wasSelected.isEmpty()
 					? 1.0f
 					: _animation.value(1.0f);
@@ -181,7 +154,7 @@ void IconPicker::mousePressEvent(QMouseEvent *e) {
 	}
 
 	if (changed) {
-		ApplyIcon();
+		AyuAssets::applyAppIcon();
 
 		repaint();
 	}

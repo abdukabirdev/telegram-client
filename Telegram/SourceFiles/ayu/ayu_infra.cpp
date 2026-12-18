@@ -62,6 +62,11 @@ void InitTranslator() {
 }
 
 void InitIcon() {
+	auto &settings = AyuSettings::getInstance();
+	const auto icon = u":/gui/art/ayu/%1/app.png"_q.arg(settings.appIcon());
+	if (!QFile::exists(icon)) {
+		settings.setAppIcon(AyuAssets::DEFAULT_ICON);
+	}
 #ifdef Q_OS_WIN
 	AyuAssets::loadAppIco();
 	reloadAppIconFromTaskBar();

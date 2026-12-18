@@ -1017,6 +1017,13 @@ void AyuSettings::setHideNotificationCounters(bool val) {
 	save();
 }
 
+void AyuSettings::setSeasonIcon(bool val) {
+	if (_seasonIcon.current() == val) return;
+	_seasonIcon = val;
+	save();
+	AyuAssets::applyAppIcon();
+}
+
 void AyuSettings::setHideNotificationBadge(bool val) {
 	if (_hideNotificationBadge.current() == val) return;
 	_hideNotificationBadge = val;
@@ -1243,6 +1250,7 @@ void to_json(nlohmann::json &j, const AyuSettings &s) {
 		{"monoFont", s._monoFont.current()},
 		{"hideNotificationCounters", s._hideNotificationCounters.current()},
 		{"hideNotificationBadge", s._hideNotificationBadge.current()},
+		{"seasonIcon", s._seasonIcon.current()},
 		{"hideAllChatsFolder", s._hideAllChatsFolder.current()},
 		{"channelBottomButton", s._channelBottomButton.current()},
 		{"quickAdminShortcuts", s._quickAdminShortcuts.current()},
@@ -1359,6 +1367,7 @@ void from_json(const nlohmann::json &j, AyuSettings &s) {
 	s._monoFont = ValueOr(j, "monoFont", defaults._monoFont.current());
 	s._hideNotificationCounters = ValueOr(j, "hideNotificationCounters", defaults._hideNotificationCounters.current());
 	s._hideNotificationBadge = ValueOr(j, "hideNotificationBadge", defaults._hideNotificationBadge.current());
+	s._seasonIcon = ValueOr(j, "seasonIcon", defaults._seasonIcon.current());
 	s._hideAllChatsFolder = ValueOr(j, "hideAllChatsFolder", defaults._hideAllChatsFolder.current());
 	s._channelBottomButton = ValueOr(j, "channelBottomButton", defaults._channelBottomButton.current());
 	s._quickAdminShortcuts = ValueOr(j, "quickAdminShortcuts", defaults._quickAdminShortcuts.current());

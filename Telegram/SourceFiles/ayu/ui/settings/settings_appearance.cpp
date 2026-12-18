@@ -67,9 +67,19 @@ void BuildAppIcon(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 		};
 	});
 
-#if defined Q_OS_WIN || defined Q_OS_MAC
 	builder.addDivider();
 	builder.addSkip();
+	ayu.addSettingToggle({
+		.id = u"ayu/seasonIcon"_q,
+		.title = tr::ayu_ZanjeerSeasonIcon(),
+		.getter = &AyuSettings::seasonIcon,
+		.setter = &AyuSettings::setSeasonIcon,
+	});
+	builder.addSkip();
+	builder.addDividerText(tr::ayu_ZanjeerSeasonIconAbout());
+	builder.addSkip();
+
+#if defined Q_OS_WIN || defined Q_OS_MAC
 	ayu.addSettingToggle({
 		.id = u"ayu/hideNotificationBadge"_q,
 		.title = tr::ayu_HideNotificationBadge(),
@@ -78,9 +88,6 @@ void BuildAppIcon(SectionBuilder &builder, AyuSectionBuilder &ayu) {
 	});
 	builder.addSkip();
 	builder.addDividerText(tr::ayu_HideNotificationBadgeDescription());
-	builder.addSkip();
-#else // Q_OS_WIN || Q_OS_MAC
-	builder.addDivider();
 	builder.addSkip();
 #endif // Q_OS_WIN || Q_OS_MAC
 }

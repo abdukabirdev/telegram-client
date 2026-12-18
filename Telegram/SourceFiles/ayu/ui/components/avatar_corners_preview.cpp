@@ -11,6 +11,7 @@
 #include "data/data_peer.h"
 #include "data/data_peer_id.h"
 #include "data/data_session.h"
+#include "lang/lang_keys.h"
 #include "main/main_session.h"
 #include "ui/effects/ripple_animation.h"
 #include "ui/empty_userpic.h"
@@ -25,11 +26,8 @@
 
 namespace {
 
-constexpr auto kChannelId = ChannelId(2331068091);
-
-const auto kChannelUsername = u"AyuGramReleases"_q;
-const auto kChannelName = u"AyuGram Releases"_q;
-const auto kMessageText = u"Better late than never"_q;
+const auto kChannelUsername = u"zanjeergram_releases"_q;
+const auto kChannelName = u"ZanjeerGram Releases"_q;
 
 } // namespace
 
@@ -39,9 +37,7 @@ AvatarCornersPreview::AvatarCornersPreview(
 : RpWidget(parent)
 , _controller(controller)
 , _emptyUserpic(
-	Ui::EmptyUserpic::UserpicColor(
-		Data::DecideColorIndex(
-			peerFromChannel(kChannelId))),
+	Ui::EmptyUserpic::UserpicColor(0),
 	kChannelName) {
 	const auto &row = st::defaultDialogRow;
 	setFixedHeight(row.height);
@@ -90,18 +86,14 @@ void AvatarCornersPreview::paintEvent(QPaintEvent *e) {
 	p.drawText(
 		row.nameLeft + xShift,
 		row.nameTop + st::semiboldFont->ascent,
-		kChannelName);
-
-	const auto nameWidth = st::semiboldFont->width(kChannelName);
-	const auto &badge = st::dialogsExteraOfficialIcon.icon;
-	badge.paint(p, row.nameLeft + xShift + nameWidth, row.nameTop, width());
+		_peer ? _peer->name() : kChannelName);
 
 	p.setPen(st::dialogsTextFg);
 	p.setFont(st::dialogsTextFont);
 	p.drawText(
 		row.textLeft + xShift,
 		row.textTop + st::dialogsTextFont->ascent,
-		kMessageText);
+		tr::ayu_ZanjeerReleasesPreview(tr::now));
 }
 
 void AvatarCornersPreview::mousePressEvent(QMouseEvent *e) {

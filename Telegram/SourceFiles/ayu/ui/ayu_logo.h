@@ -9,20 +9,15 @@
 namespace AyuAssets {
 
 const auto DEFAULT_ICON = u"default"_q;
-const auto ALT_ICON = u"alt"_q;
-const auto DISCORD_ICON = u"discord"_q;
-const auto SPOTIFY_ICON = u"spotify"_q;
-const auto EXTERA_ICON = u"extera"_q;
-const auto NOTHING_ICON = u"nothing"_q;
-const auto BARD_ICON = u"bard"_q;
-const auto YAPLUS_ICON = u"yaplus"_q;
-const auto WIN95_ICON = u"win95"_q;
-const auto CHIBI_ICON = u"chibi"_q;
-const auto CHIBI2_ICON = u"chibi2"_q;
-const auto EXTERA2_ICON = u"extera2"_q;
+const auto LIGHT_ICON = u"light"_q;
+const auto DARK_ICON = u"dark"_q;
+const auto ORANGE_ICON = u"orange"_q;
+const auto MONO_ICON = u"mono"_q;
 
 void loadAppIco();
 [[nodiscard]] QString appIcoPath();
+[[nodiscard]] QString seasonIconPath();
+void applyAppIcon();
 
 [[nodiscard]] QImage loadPreview(const QString &name);
 
