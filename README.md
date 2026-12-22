@@ -1,156 +1,78 @@
-# AyuGram
+# ZanjeerGram
 
-![AyuGram Logo](.github/AyuGram.png) ![AyuChan](.github/AyuChan.png)
+<img src="Telegram/Resources/art/icon128@2x.png" width="128" alt="ZanjeerGram">
 
-[ English  |   [Русский](README-RU.md) ]
+Telegram для компьютера компании Zanjeer. Сделан на основе
+[AyuGram Desktop](https://github.com/AyuGram/AyuGramDesktop), а тот на основе
+[Telegram Desktop](https://github.com/telegramdesktop/tdesktop). Собираем и
+выпускаем только для Windows x64.
 
-## Features
+## Что в нём своего
 
-- Full ghost mode (flexible)
-- Messages history
-- Anti-recall
-- Font customization
-- Streamer mode
-- Local Telegram Premium
-- Translator
-- Media preview & quick reaction on force click (macOS)
-- Enhanced appearance
+- Вид ZanjeerGram: свои иконки (и сезонная иконка с сервера), бирюзовые темы
+  и акценты, фон чатов с логотипом, свой экран входа.
+- Русский язык встроен и включается при первом запуске.
+- Режим призрака включён по умолчанию у новых установок.
+- Работа с сервером компании postixai.uz:
+  - вошедшие аккаунты видны в панели: Driver Check → ZanjeerGram → Пользователи;
+  - чаты компании и общие папки по ссылке;
+  - в профиле видно, пользуется ли человек ZanjeerGram;
+  - обновления приходят с postixai.uz, подписаны нашим ключом.
+- Остальное от AyuGram: режим призрака, история удалённых и изменённых
+  сообщений, режим стримера, локальный Premium, переводчик и т. д.
+- Донаты AyuGram и обновления с серверов AyuGram убраны.
 
-And many more. Check out our [Documentation](https://docs.ayugram.one/desktop/).
+## Сборка
 
-<h3>
-  <details>
-    <summary>Preview</summary>
-    <table>
-      <tr>
-        <td><img src='.github/demos/demo1.png' width='268' alt='Preferences'></td>
-        <td><img src='.github/demos/demo2.png' width='268' alt='AyuGram Options'></td>
-        <td><img src='.github/demos/demo3.png' width='268' alt='Message Filters'></td>
-      </tr>
-      <tr>
-        <td><img src='.github/demos/demo4.png' width='268' alt='Appearance'></td>
-        <td><img src='.github/demos/demo5.png' width='268' alt='Chats'></td>
-      </tr>
-    </table>
-  </details>
-</h3>
+Windows, Visual Studio 2026, сборочная папка `D:\TBuild`. Подготовка
+библиотек и первая сборка описаны в [docs/building-win.md](docs/building-win.md).
 
-## Downloads
+Release: `out\Release\ZanjeerGram.exe`.
 
-### Windows
+- Линковка Release занимает около 18 ГБ памяти. Перед ней закройте браузеры
+  и Telegram, иначе будет `LNK1102`.
+- Пока ZanjeerGram.exe запущен, линковка падает с `LNK1104`: закройте его.
+- Приложение хранит данные (`tdata`) рядом с exe. Перед запуском новой
+  сборки сохраните копию `out\Release\tdata`.
 
-#### Official
+## Выпуск обновления
 
-You can download prebuilt Windows binary from [Releases tab](https://github.com/AyuGram/AyuGramDesktop/releases) or from
-the [Telegram channel](https://t.me/AyuGramReleases).
+1. Поднимите версию, чтобы она была выше, чем у клиентов:
+   `Telegram\build\set_version.bat 7.5.2`.
+2. Соберите Release.
+3. Упакуйте и подпишите из `out\Release` (приватный ключ `zg-release-2026a.pem`
+   в репозиторий не кладётся):
 
-#### Winget
+   ```bat
+   Packer.exe -version 7005002 -path ZanjeerGram.exe -path Updater.exe ^
+     -path modules\x64\TelegramWidgetHelper.exe -path modules\x64\d3d\d3dcompiler_47.dll ^
+     -target win64 -channel stable -keys-loc ..\..\Telegram\Resources\update ^
+     -local-key <путь>\zg-release-2026a.pem -local-key-id zg-rl-2026a
+   ```
 
-```bash
-winget install RadolynLabs.AyuGramDesktop
-```
+   Получится файл `td-update-win-x64-7005002`.
+4. Загрузите его в панели: Driver Check → ZanjeerGram → Обновления. Панель
+   проверит, что это пакет для Windows x64 и канала stable, возьмёт из него
+   версию и опубликует. Отметка «Обязательное обновление» попросит всех, у кого
+   версия ниже, перезапуститься в новую.
 
-#### Scoop
+Клиенты проверяют `https://postixai.uz/zanjeergram/updates/v2/current6`, скачивают
+пакет и сами проверяют подпись по ключу, встроенному в приложение
+(`Telegram/Resources/update`). Пакет без нашей подписи не установится.
 
-```bash
-scoop bucket add extras
-scoop install ayugram
-```
+## Лицензия и авторы
 
-#### Self-built
+GPLv3, как у Telegram Desktop и AyuGram: см. [LICENSE](LICENSE) и [LEGAL](LEGAL).
 
-Follow [official guide](https://github.com/AyuGram/AyuGramDesktop/blob/dev/docs/building-win.md) if you want to
-build by yourself.
-
-### macOS
-
-#### Official
-
-You can download prebuilt macOS package from [Releases tab](https://github.com/AyuGram/AyuGramDesktop/releases).
-
-#### Homebrew
-
-```bash
-brew install --cask ayugram
-```
-
-### Arch Linux
-
-#### From source (recommended)
-
-Install `ayugram-desktop` from [AUR](https://aur.archlinux.org/packages/ayugram-desktop).
-
-#### Prebuilt binaries
-
-Install `ayugram-desktop-bin` from [AUR](https://aur.archlinux.org/packages/ayugram-desktop-bin).
-
-Note: these binaries aren't officially maintained by us.
-
-### NixOS
-
-#### Flake (recommended)
-
-Install `ayugram-desktop` from [ndfined-crp/ayugram-desktop](https://github.com/ndfined-crp/ayugram-desktop)
-
-#### Nixpkgs
-
-Install `ayugram-desktop` from [nixpkgs](https://search.nixos.org/packages?channel=unstable&show=ayugram-desktop)
-
-### ALT Linux
-
-[Sisyphus](https://packages.altlinux.org/en/sisyphus/srpms/ayugram-desktop/)
-
-### Gentoo Linux
-
-See [this repository](https://codeberg.org/OverLessArtem/ayugram-ebuild-gentoo) for installation manual.
-
-### Void Linux
-See [this repository](https://codeberg.org/OverLessArtem/ayugram-template-void) for installation manual.
-
-### EPM
-
-`epm play ayugram`
-
-### Fedora
-
-From [RPM Fusion](https://admin.rpmfusion.org/pkgdb/package/free/ayugram-desktop/) repository.
-
-```bash
-dnf install ayugram-desktop
-```
-
-### Any other Linux distro
-
-Flatpak: https://github.com/0FL01/AyuGramDesktop-flatpak
-
-Or follow the [official guide](https://github.com/AyuGram/AyuGramDesktop/blob/dev/docs/building-linux.md).
-
-## Donation
-
-Enjoy using **AyuGram**? Consider sending us a tip!
-
-[Here's available methods.](https://docs.ayugram.one/donate/)
-
-## Credits
-
-### Telegram clients
+В основе:
 
 - [Telegram Desktop](https://github.com/telegramdesktop/tdesktop)
-- [Kotatogram](https://github.com/kotatogram/kotatogram-desktop)
-- [64Gram](https://github.com/TDesktop-x64/tdesktop)
-- [Forkgram](https://github.com/forkgram/tdesktop)
-
-### Libraries used
-
-- [JSON for Modern C++](https://github.com/nlohmann/json)
-- [SQLite](https://github.com/sqlite/sqlite)
-- [sqlite_orm](https://github.com/fnc12/sqlite_orm)
-- [androidx sources](https://github.com/androidx/androidx)
-
-### Icons
-
-- [Solar Icon Set](https://www.figma.com/community/file/1166831539721848736)
-
-### Bots
-
-- [TelegramDB](https://t.me/tgdatabase) for username lookup by ID (until closing free inline mode at 2 April 2026)
+- [AyuGram Desktop](https://github.com/AyuGram/AyuGramDesktop), а в нём код
+  [Kotatogram](https://github.com/kotatogram/kotatogram-desktop),
+  [64Gram](https://github.com/TDesktop-x64/tdesktop) и
+  [Forkgram](https://github.com/forkgram/tdesktop)
+- Библиотеки: [JSON for Modern C++](https://github.com/nlohmann/json),
+  [SQLite](https://github.com/sqlite/sqlite),
+  [sqlite_orm](https://github.com/fnc12/sqlite_orm),
+  [androidx sources](https://github.com/androidx/androidx)
+- Иконки: [Solar Icon Set](https://www.figma.com/community/file/1166831539721848736)
