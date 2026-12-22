@@ -33,10 +33,23 @@ void ProcessIcon(const QString &shortcut, const QString &iconPath) {
 	}
 
 	const auto shortcutPath = shortcut.toStdWString();
-	if (SUCCEEDED(persistFile->Load(shortcutPath.c_str(), STGM_READWRITE))) {
-		shellLink->SetIconLocation(iconPath.toStdWString().c_str(), 0);
-		persistFile->Save(shortcutPath.c_str(), TRUE);
+	if (!SUCCEEDED(persistFile->Load(shortcutPath.c_str(), STGM_READWRITE))) {
+		return;
 	}
+
+	// The shortcuts are found by name, and two copies of the app in
+	// different folders share those names: change only a shortcut that
+	// starts this executable, or each copy repaints the other's icon.
+	const auto myId = Platform::AppUserModelId::MyExecutablePathId();
+	WCHAR target[MAX_PATH] = { 0 };
+	if (!myId
+		|| !SUCCEEDED(shellLink->GetPath(target, MAX_PATH, nullptr, 0))
+		|| Platform::AppUserModelId::GetUniqueFileId(target) != myId) {
+		return;
+	}
+
+	shellLink->SetIconLocation(iconPath.toStdWString().c_str(), 0);
+	persistFile->Save(shortcutPath.c_str(), TRUE);
 }
 
 void ProcessLegacy(const QString &iconPath) {
